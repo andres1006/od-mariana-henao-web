@@ -8,7 +8,7 @@ const motivos = [
   { texto: 'Me falta un diente', valor: 'un diente que me falta' },
   { texto: 'Mejorar cómo se ve', valor: 'cómo se ve mi sonrisa' },
   { texto: 'Es para un niño o una niña', valor: 'los dientes de un niño o una niña' },
-  { texto: 'No sé, revísame', valor: 'mi estado general, porque no sé qué necesito' },
+  { texto: 'No sé, revísame', valor: 'una revisión general, porque no sé qué necesito' },
 ];
 const franjas = ['en la mañana', 'en la tarde', 'a cualquier hora'];
 ---
@@ -238,7 +238,7 @@ const franjas = ['en la mañana', 'en la tarde', 'a cualquier hora'];
       let mensaje = inicial;
       if (nombre || motivo || franja) {
         mensaje = `Hola, Mariana. ${nombre ? `Soy ${nombre} y quiero` : 'Quiero'} agendar una valoración.`;
-        if (motivo) mensaje += ` Me gustaría que revisaras ${motivo}.`;
+        if (motivo) mensaje += ` Es por ${motivo}.`;
         if (franja) mensaje += ` Me queda mejor ${franja}.`;
       }
       if (vista) vista.textContent = mensaje;

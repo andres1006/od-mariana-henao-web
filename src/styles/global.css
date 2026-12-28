@@ -85,7 +85,7 @@ p {
 }
 
 .vidrio {
-  background: rgb(252 250 245 / 0.72);
+  background: rgb(252 250 245 / 0.8);
   -webkit-backdrop-filter: blur(22px) saturate(1.6);
   backdrop-filter: blur(22px) saturate(1.6);
   border: 1px solid rgb(255 255 255 / 0.65);
