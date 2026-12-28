@@ -1,6 +1,6 @@
 ---
 import IconoWhatsApp from '../components/IconoWhatsApp.astro';
-import { mapaEmbebido, mapaEnlace, mensajeGeneral, site } from '../data/site';
+import { mapaEmbebido, mapaEnlace, mensajeGeneral, site, whatsapp } from '../data/site';
 
 const motivos = [
   { texto: 'Limpieza o chequeo', valor: 'una limpieza o un chequeo' },
@@ -19,14 +19,14 @@ const franjas = ['en la mañana', 'en la tarde', 'a cualquier hora'];
     <p class="entrada">Elige y te armo el mensaje. Solo tienes que enviarlo.</p>
 
     <!-- Sin JavaScript también funciona: abre WhatsApp con el mensaje general. -->
-    <form class="armador" action={`https://wa.me/${site.telefono}`} method="get" target="_blank" data-armador>
+    <div class="armador" data-armador>
       <div class="armador__campos">
         <fieldset>
           <legend>¿Qué te gustaría revisar?</legend>
           <div class="opciones">
             {motivos.map((m) => (
               <label>
-                <input type="radio" data-campo="motivo" name="motivo" form="ninguno" value={m.valor} />
+                <input type="radio" data-campo="motivo" name="motivo" value={m.valor} />
                 <span>{m.texto}</span>
               </label>
             ))}
@@ -37,7 +37,7 @@ const franjas = ['en la mañana', 'en la tarde', 'a cualquier hora'];
           <div class="opciones">
             {franjas.map((f) => (
               <label>
-                <input type="radio" data-campo="franja" name="franja" form="ninguno" value={f} />
+                <input type="radio" data-campo="franja" name="franja" value={f} />
                 <span>{f.charAt(0).toUpperCase() + f.slice(1)}</span>
               </label>
             ))}
@@ -45,21 +45,20 @@ const franjas = ['en la mañana', 'en la tarde', 'a cualquier hora'];
         </fieldset>
         <label class="nombre">
           <span>Tu nombre</span>
-          <input type="text" data-campo="nombre" form="ninguno" autocomplete="given-name" maxlength="60" />
+          <input type="text" data-campo="nombre" autocomplete="given-name" maxlength="60" />
         </label>
       </div>
 
       <div class="armador__mensaje">
         <p class="armador__titulo">Tu mensaje para Mariana</p>
         <p class="burbuja" data-vista aria-live="polite">{mensajeGeneral}</p>
-        <input type="hidden" name="text" value={mensajeGeneral} data-texto />
-        <button class="boton" type="submit">
+        <a class="boton" href={whatsapp(mensajeGeneral)} target="_blank" rel="noopener" data-enviar>
           <IconoWhatsApp />
           Enviar por WhatsApp
-        </button>
+        </a>
         <p class="armador__nota">Esta página no guarda tus datos. El mensaje sale desde tu WhatsApp.</p>
       </div>
-    </form>
+    </div>
 
     <div id="ubicacion" class="ubicacion">
       <div>
@@ -87,6 +86,7 @@ const franjas = ['en la mañana', 'en la tarde', 'a cualquier hora'];
   }
   .armador {
     display: grid;
+    grid-template-columns: minmax(0, 1fr);
     gap: 2.5rem;
     margin-top: clamp(2rem, 4vw, 3rem);
     padding: clamp(1.5rem, 4vw, 3rem);
@@ -95,6 +95,7 @@ const franjas = ['en la mañana', 'en la tarde', 'a cualquier hora'];
   }
   .armador__campos {
     display: grid;
+    grid-template-columns: minmax(0, 1fr);
     gap: 2rem;
     align-content: start;
   }
@@ -211,7 +212,7 @@ const franjas = ['en la mañana', 'en la tarde', 'a cualquier hora'];
   }
   @media (min-width: 60rem) {
     .armador {
-      grid-template-columns: 1.25fr 0.75fr;
+      grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.75fr);
     }
     .ubicacion {
       grid-template-columns: 0.7fr 1.3fr;
@@ -221,11 +222,11 @@ const franjas = ['en la mañana', 'en la tarde', 'a cualquier hora'];
 </style>
 
 <script>
-  const armador = document.querySelector<HTMLFormElement>('[data-armador]');
+  const armador = document.querySelector<HTMLElement>('[data-armador]');
   if (armador) {
     const vista = armador.querySelector<HTMLElement>('[data-vista]');
-    const texto = armador.querySelector<HTMLInputElement>('[data-texto]');
-    const inicial = texto?.value ?? '';
+    const enviar = armador.querySelector<HTMLAnchorElement>('[data-enviar]');
+    const inicial = vista?.textContent ?? '';
 
     const actualizar = () => {
       const elegido = (campo: string) =>
@@ -241,11 +242,13 @@ const franjas = ['en la mañana', 'en la tarde', 'a cualquier hora'];
         if (franja) mensaje += ` Me queda mejor ${franja}.`;
       }
       if (vista) vista.textContent = mensaje;
-      if (texto) texto.value = mensaje;
+      if (enviar) {
+        const destino = new URL(enviar.href);
+        enviar.href = `${destino.origin}${destino.pathname}?text=${encodeURIComponent(mensaje)}`;
+      }
     };
 
     armador.addEventListener('input', actualizar);
-    armador.addEventListener('submit', actualizar);
     actualizar();
   }
 </script>
