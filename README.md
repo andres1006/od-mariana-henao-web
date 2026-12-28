@@ -1,69 +1,25 @@
-# Odontóloga Mariana Henao - Landing Page
+# Mariana Henao Odontóloga
 
-Landing page profesional para la Dra. Mariana Henao, odontóloga especializada en Manizales, Colombia.
+Página de una sola vista en Astro. Su objetivo es que la persona agende una valoración por WhatsApp.
 
-## 🚀 Stack Tecnológico
-
-- **Astro** - Framework principal para máximo rendimiento y SEO
-- **React** - Componentes interactivos
-- **Tailwind CSS** - Estilos modernos y responsivos
-- **Framer Motion** - Animaciones fluidas y profesionales
-- **React Icons** - Iconografía
-
-## 🎨 Características
-
-- ✨ Diseño minimalista y profesional
-- 📱 Totalmente responsivo (mobile-first)
-- 🎭 Animaciones suaves y elegantes
-- ⚡ Carga ultra rápida
-- 🔍 Optimizado para SEO
-- ♿ Accesible y fácil de usar
-- 💚 Integración con WhatsApp
-- 📸 Optimización automática de imágenes
-
-## 📦 Instalación
+## Uso
 
 ```bash
-# Instalar dependencias
 npm install
-
-# Iniciar servidor de desarrollo
 npm run dev
-
-# Compilar para producción
 npm run build
-
-# Previsualizar build de producción
-npm run preview
 ```
 
-## 🌟 Secciones
+## Dónde se cambia cada cosa
 
-1. **Hero** - Presentación principal con slogan "Con nosotros descubre la mejor versión de ti"
-2. **Servicios** - Odontología Preventiva, Rehabilitación Oral, Estética Dental, Cirugía Oral
-3. **Acerca de mí** - Biografía y experiencia de la Dra. Mariana Henao
-4. **Contacto** - WhatsApp, Instagram, Ubicación
+- `src/data/site.ts`: teléfono, dirección, horario, valor de la valoración y enlace a reseñas. Lo que está en `null` no se muestra.
+- `src/sections/`: una sección por archivo, en el orden de `src/pages/index.astro`.
+- `src/styles/global.css`: colores y tipografía de la marca (marfil, champán, duna, ámbar y cacao).
+- `public/img/`: fotos optimizadas en WebP.
+- `originales/`: fotos y piezas de origen. No se publican con la página.
 
-## 📞 Información de Contacto
+## Reglas del contenido
 
-- **WhatsApp:** 310 260 86 76
-- **Instagram:** @od.mariana.henao
-- **Dirección:** Calle 64A No. 21 - 10, Edificio Portal del Cable - Local 14, Manizales
-
-## 🎨 Paleta de Colores
-
-- **Primario (Turquesa):** #00a89d
-- **Acento (Naranja/Rojo):** #E85D4A
-- **Texto Principal:** #333333
-- **Fondo Claro:** #F8F9FA
-
-## 📝 Notas
-
-Para agregar las imágenes reales:
-1. Coloca las imágenes en la carpeta `public/images/`
-2. Actualiza las referencias en los componentes correspondientes
-3. El componente `<Image>` de Astro optimizará automáticamente las imágenes
-
-## 📄 Licencia
-
-© 2025 Mariana Henao Odontóloga. Todos los derechos reservados.
+- Solo datos confirmados por Mariana: nada de cifras, reseñas o certificaciones sin soporte.
+- Se habla de tú. Se habla de mejorar y cuidar, sin prometer resultados.
+- Fotos de pacientes solo con consentimiento firmado.

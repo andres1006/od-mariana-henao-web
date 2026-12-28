@@ -1,0 +1,66 @@
+---
+import { site } from '../data/site';
+---
+
+<section id="sobre-mi" class="seccion">
+  <div class="contenedor sobre">
+    <img
+      src="/img/mariana-about-800.webp"
+      srcset="/img/mariana-about-480.webp 480w, /img/mariana-about-800.webp 800w, /img/mariana-about-1152.webp 1152w"
+      sizes="(min-width: 60rem) 30rem, 92vw"
+      width="1152"
+      height="1440"
+      alt="Retrato de Mariana Henao sonriendo"
+      loading="lazy"
+    />
+    <div>
+      <h2>Te atiendo yo, <em>de principio a fin</em></h2>
+      <div class="sobre__texto">
+        <p>
+          Soy odontóloga de la {site.universidad}. Elegí esta profesión porque una sonrisa cambia cómo se
+          siente una persona, y porque me gusta enseñar a prevenir.
+        </p>
+        <p>
+          Trabajo por mi cuenta, así que hablas conmigo desde el primer mensaje hasta el último control. Me tomo
+          el tiempo de escucharte y de hacerte sentir en confianza.
+        </p>
+        <p>
+          Quiero que salgas de cada cita con la seguridad de que te orienté con honestidad y de que el trabajo
+          quedó bien hecho.
+        </p>
+      </div>
+      <a class="enlace" href={site.instagram} target="_blank" rel="noopener">Mira mi trabajo en Instagram</a>
+      {site.resenasGoogle && (
+        <a class="enlace" href={site.resenasGoogle} target="_blank" rel="noopener">Lee las reseñas en Google</a>
+      )}
+    </div>
+  </div>
+</section>
+
+<style>
+  .sobre {
+    display: grid;
+    gap: 2.5rem;
+    align-items: center;
+  }
+  img {
+    width: 100%;
+    height: auto;
+    border-radius: var(--radio);
+  }
+  .sobre__texto {
+    display: grid;
+    gap: 1.1rem;
+    margin-block: 1.75rem 2rem;
+    max-width: 34rem;
+  }
+  .enlace + .enlace {
+    margin-left: 1.5rem;
+  }
+  @media (min-width: 60rem) {
+    .sobre {
+      grid-template-columns: 0.85fr 1.15fr;
+      gap: 5rem;
+    }
+  }
+</style>

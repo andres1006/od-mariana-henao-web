@@ -1,0 +1,161 @@
+---
+import { whatsapp } from '../data/site';
+
+const estetica = [
+  {
+    nombre: 'Bordes incisales en resina',
+    detalle: 'Reconstruyo capa por capa el filo de los dientes gastados, partidos o desiguales.',
+  },
+  {
+    nombre: 'Aclaramiento dental',
+    detalle: 'Para aclarar el tono de tus dientes con acompañamiento, después de revisar que estén sanos.',
+  },
+  {
+    nombre: 'Carillas dentales',
+    detalle: 'Cuando la forma, el tamaño o el color piden algo más que un retoque.',
+  },
+];
+
+const servicios = [
+  {
+    necesidad: 'Quiero una limpieza o un chequeo',
+    lista: 'Limpieza dental y aplicación de flúor.',
+    mensaje: 'Hola, Mariana. Quiero agendar una limpieza o un chequeo.',
+  },
+  {
+    necesidad: 'Tengo una caries, un diente partido o dolor',
+    lista: 'Restauraciones, endodoncia (tratamiento de conducto) y extracciones de complejidad leve a moderada.',
+    mensaje: 'Hola, Mariana. Tengo una caries, un diente partido o dolor, y quiero agendar una valoración.',
+  },
+  {
+    necesidad: 'Me falta un diente o tengo uno muy dañado',
+    lista: 'Coronas y prótesis fijas en porcelana, prótesis removibles y retenedores.',
+    mensaje: 'Hola, Mariana. Me falta un diente o tengo uno muy dañado, y quiero agendar una valoración.',
+  },
+];
+---
+
+<section id="servicios" class="seccion">
+  <div class="contenedor">
+    <h2>¿Qué te gustaría resolver?</h2>
+    <p class="entrada">Busca lo que te pasa. El nombre del tratamiento lo definimos en la valoración.</p>
+
+    <div class="rejilla">
+      <article class="destacado">
+        <h3 class="titular">Quiero mejorar cómo se ve mi sonrisa</h3>
+        <p class="destacado__bajada">
+          Prefiero lo natural: detalles sutiles que acompañan la forma de tus dientes, empezando por lo menos
+          invasivo.
+        </p>
+        <dl>
+          {estetica.map((e) => (
+            <div>
+              <dt>{e.nombre}</dt>
+              <dd>{e.detalle}</dd>
+            </div>
+          ))}
+        </dl>
+        <a
+          class="boton boton--claro"
+          href={whatsapp('Hola, Mariana. Quiero mejorar cómo se ve mi sonrisa y agendar una valoración.')}
+          target="_blank"
+          rel="noopener">Pregunta por estética</a
+        >
+      </article>
+
+      <ul class="lista">
+        {servicios.map((s) => (
+          <li>
+            <a href={whatsapp(s.mensaje)} target="_blank" rel="noopener">
+              <h3>{s.necesidad}</h3>
+              <p>{s.lista}</p>
+              <span class="lista__accion">Escríbeme por esto</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </div>
+</section>
+
+<style>
+  .rejilla {
+    display: grid;
+    gap: 1rem;
+    margin-top: clamp(2.5rem, 5vw, 4rem);
+  }
+  .destacado {
+    display: flex;
+    flex-direction: column;
+    padding: clamp(1.75rem, 4vw, 3rem);
+    border-radius: var(--radio);
+    background: var(--cacao);
+    color: var(--marfil);
+  }
+  .destacado h3 {
+    font-size: clamp(2.1rem, 4vw, 3.1rem);
+    max-width: 12ch;
+  }
+  .destacado__bajada {
+    margin-top: 1.25rem;
+    max-width: 30rem;
+    color: var(--champana);
+  }
+  dl {
+    margin-block: 2rem;
+  }
+  dl div {
+    padding-block: 1.1rem;
+    border-top: 1px solid rgb(247 243 232 / 0.2);
+  }
+  dt {
+    font-weight: 600;
+  }
+  dd {
+    margin: 0.2rem 0 0;
+    font-size: 0.97rem;
+    color: var(--champana);
+  }
+  .boton--claro {
+    margin-top: auto;
+    align-self: flex-start;
+    background: var(--marfil);
+    color: var(--cacao);
+  }
+  .boton--claro:hover {
+    background: #fff;
+  }
+  .lista {
+    display: grid;
+    gap: 1rem;
+  }
+  .lista a {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    padding: clamp(1.5rem, 3vw, 2rem);
+    border-radius: var(--radio);
+    background: var(--blanco);
+    transition: background 0.2s;
+  }
+  .lista a:hover {
+    background: #fff;
+  }
+  .lista p {
+    margin-block: 0.6rem 1.25rem;
+    color: var(--texto-suave);
+  }
+  .lista__accion {
+    margin-top: auto;
+    font-size: 0.95rem;
+    font-weight: 600;
+    text-decoration: underline;
+    text-decoration-color: var(--ambar);
+    text-underline-offset: 0.3em;
+  }
+  @media (min-width: 60rem) {
+    .rejilla {
+      grid-template-columns: 1.1fr 0.9fr;
+    }
+  }
+</style>

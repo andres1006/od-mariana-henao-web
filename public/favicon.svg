@@ -1,10 +1,19 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
-  <defs>
-    <linearGradient id="gradient" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" style="stop-color:#00a89d;stop-opacity:1" />
-      <stop offset="100%" style="stop-color:#E85D4A;stop-opacity:1" />
-    </linearGradient>
-  </defs>
-  <circle cx="50" cy="50" r="45" fill="url(#gradient)"/>
-  <text x="50" y="65" font-family="Georgia, serif" font-size="45" font-weight="bold" fill="white" text-anchor="middle">MH</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <circle cx="100" cy="100" r="88" fill="#f7f3e8" stroke="#4a3b2a" stroke-width="10"/>
+  <g transform="translate(14,12.3) scale(0.86)">
+    <path fill="#4a3b2a" d="M100 66
+      C106 58, 116 52, 124 53
+      C134 54, 141 63, 142 78
+      L142 112
+      C142 128, 139 142, 136 148
+      C134 152, 124 152, 122 147
+      C119 136, 116 126, 112 120
+      C109 115, 91 115, 88 120
+      C84 126, 81 136, 78 147
+      C76 152, 66 152, 64 148
+      C61 142, 58 128, 58 112
+      L58 78
+      C59 63, 66 54, 76 53
+      C84 52, 94 58, 100 66 Z"/>
+  </g>
 </svg>

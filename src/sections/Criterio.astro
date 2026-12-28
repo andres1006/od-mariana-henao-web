@@ -1,0 +1,57 @@
+---
+const limites = [
+  'No desgasto de más dientes que están sanos.',
+  'No hago sonrisas en tonos extra blancos.',
+  'No te propongo un tratamiento que no necesitas.',
+  'Si un procedimiento no es para mí, te lo digo.',
+];
+---
+
+<section class="seccion criterio">
+  <div class="contenedor criterio__rejilla">
+    <h2>También cuenta <em>lo que no hago</em></h2>
+    <div>
+      <ul>
+        {limites.map((l) => <li>{l}</li>)}
+      </ul>
+      <p>
+        Primero te explico tu diagnóstico y después te doy alternativas. Tú decides con la información
+        completa.
+      </p>
+    </div>
+  </div>
+</section>
+
+<style>
+  .criterio {
+    padding-top: 0;
+  }
+  .criterio__rejilla {
+    display: grid;
+    gap: 2rem;
+  }
+  h2 {
+    max-width: 10ch;
+  }
+  li {
+    padding-block: 1.1rem;
+    border-bottom: 1px solid var(--duna);
+    font-size: clamp(1.1rem, 2vw, 1.3rem);
+    font-weight: 500;
+    line-height: 1.4;
+  }
+  li:first-child {
+    padding-top: 0.4rem;
+  }
+  p {
+    margin-top: 1.5rem;
+    max-width: 34rem;
+    color: var(--texto-suave);
+  }
+  @media (min-width: 60rem) {
+    .criterio__rejilla {
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+    }
+  }
+</style>

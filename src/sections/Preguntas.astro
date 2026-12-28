@@ -1,0 +1,101 @@
+---
+import { site } from '../data/site';
+
+const valor = site.valorValoracion
+  ? `La valoración tiene un valor de ${site.valorValoracion}.`
+  : 'La valoración tiene un valor que te confirmo por WhatsApp antes de agendar.';
+
+const preguntas = [
+  {
+    p: '¿Cuánto cuesta el tratamiento?',
+    r: `Depende de lo que necesites, por eso primero te reviso. ${valor} Después te doy el valor de cada alternativa antes de empezar, y puedes manejarlo con un plan de pagos.`,
+  },
+  {
+    p: '¿Me va a doler?',
+    r: 'Hago lo posible para que te sientas bien durante la cita: anestesia cuando se requiere, explicación antes de cada paso y procedimientos cortos si tienes muchos nervios.',
+  },
+  {
+    p: '¿Dónde queda el consultorio?',
+    r: `En la ${site.direccion.calle}, ${site.direccion.detalle}, en ${site.direccion.ciudad}. Atiendo con cita previa.`,
+  },
+  {
+    p: '¿Atiendes niños?',
+    r: 'Sí. Me gusta atenderlos y enseñarles a cuidar sus dientes desde pequeños.',
+  },
+  {
+    p: 'Tengo una enfermedad o tomo medicamentos, ¿puedo ir?',
+    r: 'Cuéntame cuando me escribas. Para procedimientos como una extracción puede que te pida primero la autorización de tu médico.',
+  },
+];
+---
+
+<section id="preguntas" class="seccion preguntas">
+  <div class="contenedor preguntas__rejilla">
+    <h2>Lo que más me preguntan</h2>
+    <div>
+      {preguntas.map((q, i) => (
+        <details open={i === 0}>
+          <summary>
+            <span>{q.p}</span>
+            <svg viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true">
+              <path d="M4 10h12" />
+              <path class="vertical" d="M10 4v12" />
+            </svg>
+          </summary>
+          <p>{q.r}</p>
+        </details>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .preguntas {
+    padding-top: 0;
+  }
+  .preguntas__rejilla {
+    display: grid;
+    gap: 2rem;
+  }
+  h2 {
+    max-width: 9ch;
+  }
+  details {
+    border-bottom: 1px solid var(--duna);
+  }
+  summary {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1.5rem;
+    padding-block: 1.35rem;
+    font-size: 1.1rem;
+    font-weight: 600;
+    line-height: 1.35;
+    cursor: pointer;
+    list-style: none;
+  }
+  summary::-webkit-details-marker {
+    display: none;
+  }
+  summary svg {
+    flex: none;
+  }
+  .vertical {
+    transition: opacity 0.2s;
+  }
+  details[open] .vertical {
+    opacity: 0;
+  }
+  details p {
+    padding-bottom: 1.5rem;
+    max-width: 36rem;
+    color: var(--texto-suave);
+  }
+  @media (min-width: 60rem) {
+    .preguntas__rejilla {
+      grid-template-columns: 0.8fr 1.2fr;
+      gap: 4rem;
+    }
+  }
+</style>

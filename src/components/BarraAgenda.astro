@@ -1,0 +1,53 @@
+---
+import IconoWhatsApp from './IconoWhatsApp.astro';
+import { mensajeGeneral, whatsapp } from '../data/site';
+---
+
+<!-- Solo en celular: aparece al dejar atrás el botón principal y se oculta al llegar al formulario. -->
+<div class="barra vidrio" data-barra>
+  <a class="boton" href={whatsapp(mensajeGeneral)} target="_blank" rel="noopener">
+    <IconoWhatsApp />
+    Agenda tu valoración
+  </a>
+</div>
+
+<style>
+  .barra {
+    position: fixed;
+    inset: auto 0.75rem max(0.75rem, env(safe-area-inset-bottom));
+    z-index: 40;
+    padding: 0.5rem;
+    border-radius: 999px;
+    transform: translateY(160%);
+    visibility: hidden;
+    transition: transform 0.35s ease, visibility 0.35s;
+  }
+  .barra[data-visible='true'] {
+    transform: none;
+    visibility: visible;
+  }
+  .barra .boton {
+    width: 100%;
+  }
+  @media (min-width: 60rem) {
+    .barra {
+      display: none;
+    }
+  }
+</style>
+
+<script>
+  const barra = document.querySelector<HTMLElement>('[data-barra]');
+  const zonas = document.querySelectorAll('[data-oculta-barra]');
+  if (barra && zonas.length) {
+    const visibles = new Set<Element>();
+    const observador = new IntersectionObserver((entradas) => {
+      for (const e of entradas) {
+        if (e.isIntersecting) visibles.add(e.target);
+        else visibles.delete(e.target);
+      }
+      barra.dataset.visible = String(visibles.size === 0);
+    });
+    zonas.forEach((z) => observador.observe(z));
+  }
+</script>

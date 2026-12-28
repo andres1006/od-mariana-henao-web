@@ -1,0 +1,251 @@
+---
+import IconoWhatsApp from '../components/IconoWhatsApp.astro';
+import { mapaEmbebido, mapaEnlace, mensajeGeneral, site } from '../data/site';
+
+const motivos = [
+  { texto: 'Limpieza o chequeo', valor: 'una limpieza o un chequeo' },
+  { texto: 'Caries, diente partido o dolor', valor: 'una caries, un diente partido o dolor' },
+  { texto: 'Me falta un diente', valor: 'un diente que me falta' },
+  { texto: 'Mejorar cómo se ve', valor: 'cómo se ve mi sonrisa' },
+  { texto: 'Es para un niño o una niña', valor: 'los dientes de un niño o una niña' },
+  { texto: 'No sé, revísame', valor: 'mi estado general, porque no sé qué necesito' },
+];
+const franjas = ['en la mañana', 'en la tarde', 'a cualquier hora'];
+---
+
+<section id="agendar" class="seccion agendar" data-oculta-barra>
+  <div class="contenedor">
+    <h2>Agenda tu valoración</h2>
+    <p class="entrada">Elige y te armo el mensaje. Solo tienes que enviarlo.</p>
+
+    <!-- Sin JavaScript también funciona: abre WhatsApp con el mensaje general. -->
+    <form class="armador" action={`https://wa.me/${site.telefono}`} method="get" target="_blank" data-armador>
+      <div class="armador__campos">
+        <fieldset>
+          <legend>¿Qué te gustaría revisar?</legend>
+          <div class="opciones">
+            {motivos.map((m) => (
+              <label>
+                <input type="radio" data-campo="motivo" name="motivo" form="ninguno" value={m.valor} />
+                <span>{m.texto}</span>
+              </label>
+            ))}
+          </div>
+        </fieldset>
+        <fieldset>
+          <legend>¿Cuándo te queda mejor?</legend>
+          <div class="opciones">
+            {franjas.map((f) => (
+              <label>
+                <input type="radio" data-campo="franja" name="franja" form="ninguno" value={f} />
+                <span>{f.charAt(0).toUpperCase() + f.slice(1)}</span>
+              </label>
+            ))}
+          </div>
+        </fieldset>
+        <label class="nombre">
+          <span>Tu nombre</span>
+          <input type="text" data-campo="nombre" form="ninguno" autocomplete="given-name" maxlength="60" />
+        </label>
+      </div>
+
+      <div class="armador__mensaje">
+        <p class="armador__titulo">Tu mensaje para Mariana</p>
+        <p class="burbuja" data-vista aria-live="polite">{mensajeGeneral}</p>
+        <input type="hidden" name="text" value={mensajeGeneral} data-texto />
+        <button class="boton" type="submit">
+          <IconoWhatsApp />
+          Enviar por WhatsApp
+        </button>
+        <p class="armador__nota">Esta página no guarda tus datos. El mensaje sale desde tu WhatsApp.</p>
+      </div>
+    </form>
+
+    <div id="ubicacion" class="ubicacion">
+      <div>
+        <h3 class="titular">Dónde te atiendo</h3>
+        <address>
+          {site.direccion.calle}<br />
+          {site.direccion.detalle}<br />
+          {site.direccion.ciudad}, {site.direccion.departamento}
+        </address>
+        <p>{site.horario ?? 'Atiendo con cita previa.'}</p>
+        <a class="enlace" href={mapaEnlace} target="_blank" rel="noopener">Cómo llegar</a>
+      </div>
+      <iframe
+        title="Mapa del consultorio de Mariana Henao"
+        src={mapaEmbebido}
+        loading="lazy"
+        referrerpolicy="no-referrer-when-downgrade"></iframe>
+    </div>
+  </div>
+</section>
+
+<style>
+  .agendar {
+    background: var(--champana);
+  }
+  .armador {
+    display: grid;
+    gap: 2.5rem;
+    margin-top: clamp(2rem, 4vw, 3rem);
+    padding: clamp(1.5rem, 4vw, 3rem);
+    border-radius: var(--radio);
+    background: var(--blanco);
+  }
+  .armador__campos {
+    display: grid;
+    gap: 2rem;
+    align-content: start;
+  }
+  fieldset {
+    border: 0;
+    margin: 0;
+    padding: 0;
+    min-width: 0;
+  }
+  legend,
+  .nombre span,
+  .armador__titulo {
+    font-weight: 600;
+    margin-bottom: 0.9rem;
+  }
+  .opciones {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+  }
+  .opciones label {
+    position: relative;
+    cursor: pointer;
+  }
+  .opciones input {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    cursor: pointer;
+  }
+  .opciones span {
+    display: flex;
+    align-items: center;
+    min-height: 2.75rem;
+    padding: 0.4rem 1.1rem;
+    border: 1px solid var(--duna);
+    border-radius: 999px;
+    font-size: 0.95rem;
+    font-weight: 500;
+    line-height: 1.25;
+    transition: background 0.2s, color 0.2s;
+  }
+  .opciones label:hover span {
+    background: var(--marfil);
+  }
+  .opciones input:checked + span {
+    background: var(--cacao);
+    border-color: var(--cacao);
+    color: var(--blanco);
+  }
+  .opciones input:focus-visible + span {
+    outline: 3px solid var(--ambar);
+    outline-offset: 3px;
+  }
+  .nombre {
+    display: grid;
+  }
+  .nombre input {
+    width: 100%;
+    max-width: 24rem;
+    min-height: 3.25rem;
+    padding: 0.6rem 1.1rem;
+    border: 1px solid var(--ambar);
+    border-radius: 1rem;
+    background: #fff;
+    font-size: 1rem;
+  }
+  .armador__mensaje {
+    display: flex;
+    flex-direction: column;
+    padding: clamp(1.25rem, 3vw, 2rem);
+    border-radius: calc(var(--radio) - 0.5rem);
+    background: var(--marfil);
+  }
+  .burbuja {
+    margin-bottom: 1.75rem;
+    padding: 1rem 1.25rem;
+    border-radius: 1.25rem 1.25rem 0.3rem 1.25rem;
+    background: var(--duna);
+    overflow-wrap: anywhere;
+  }
+  .armador__mensaje .boton {
+    margin-top: auto;
+    width: 100%;
+  }
+  .armador__nota {
+    margin-top: 0.9rem;
+    font-size: 0.85rem;
+    color: var(--texto-suave);
+  }
+  .ubicacion {
+    display: grid;
+    gap: 2rem;
+    margin-top: clamp(3rem, 6vw, 5rem);
+    align-items: center;
+  }
+  .ubicacion h3 {
+    font-size: clamp(2rem, 4vw, 2.75rem);
+  }
+  address {
+    margin-block: 1.25rem 0.75rem;
+    font-style: normal;
+    font-weight: 500;
+  }
+  .ubicacion p {
+    margin-bottom: 1.25rem;
+  }
+  iframe {
+    width: 100%;
+    height: clamp(18rem, 40vw, 24rem);
+    border: 0;
+    border-radius: var(--radio);
+    filter: sepia(0.35) saturate(0.8);
+  }
+  @media (min-width: 60rem) {
+    .armador {
+      grid-template-columns: 1.25fr 0.75fr;
+    }
+    .ubicacion {
+      grid-template-columns: 0.7fr 1.3fr;
+      gap: 4rem;
+    }
+  }
+</style>
+
+<script>
+  const armador = document.querySelector<HTMLFormElement>('[data-armador]');
+  if (armador) {
+    const vista = armador.querySelector<HTMLElement>('[data-vista]');
+    const texto = armador.querySelector<HTMLInputElement>('[data-texto]');
+    const inicial = texto?.value ?? '';
+
+    const actualizar = () => {
+      const elegido = (campo: string) =>
+        armador.querySelector<HTMLInputElement>(`[data-campo="${campo}"]:checked`)?.value;
+      const nombre = armador.querySelector<HTMLInputElement>('[data-campo="nombre"]')?.value.trim();
+      const motivo = elegido('motivo');
+      const franja = elegido('franja');
+
+      let mensaje = inicial;
+      if (nombre || motivo || franja) {
+        mensaje = `Hola, Mariana. ${nombre ? `Soy ${nombre} y quiero` : 'Quiero'} agendar una valoración.`;
+        if (motivo) mensaje += ` Me gustaría que revisaras ${motivo}.`;
+        if (franja) mensaje += ` Me queda mejor ${franja}.`;
+      }
+      if (vista) vista.textContent = mensaje;
+      if (texto) texto.value = mensaje;
+    };
+
+    armador.addEventListener('input', actualizar);
+    armador.addEventListener('submit', actualizar);
+    actualizar();
+  }
+</script>

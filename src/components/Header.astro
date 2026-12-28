@@ -1,164 +1,68 @@
 ---
-import MobileMenu from './MobileMenu';
+import IconoWhatsApp from './IconoWhatsApp.astro';
+import { mensajeGeneral, whatsapp } from '../data/site';
 
-const navItems = [
-  { label: 'Inicio', href: '#inicio' },
-  { label: '¿Te identificas?', href: '#dolor' },
-  { label: 'La promesa', href: '#promesa' },
-  { label: 'Servicios', href: '#servicios' },
-  { label: 'Testimonios', href: '#testimonios' },
-  { label: 'Contacto', href: '#contacto' },
+const enlaces = [
+  { texto: 'Servicios', href: '#servicios' },
+  { texto: 'Tu primera cita', href: '#primera-cita' },
+  { texto: 'Sobre mí', href: '#sobre-mi' },
+  { texto: 'Preguntas', href: '#preguntas' },
+  { texto: 'Ubicación', href: '#ubicacion' },
 ];
 ---
 
-<header id="header" class="fixed inset-x-0 top-0 z-50 transition-all duration-300">
-  <div class="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 py-4 sm:px-6 lg:gap-6 lg:px-8 lg:py-5">
-    <!-- Logo -->
-    <a href="#inicio" class="flex items-center gap-3" aria-label="Volver al inicio">
-      <div class="flex flex-col leading-none">
-        <span class="text-2xl font-semibold tracking-tight text-[var(--color-text-dark)] sm:text-[28px]">Mariana Henao</span>
-        <span class="text-[11px] font-semibold uppercase tracking-[0.32em] text-[var(--color-primary)] sm:text-xs">
-          Odontóloga empática
-        </span>
-      </div>
+<header class="cabecera">
+  <div class="cabecera__barra vidrio">
+    <a href="#inicio" class="cabecera__logo" aria-label="Mariana Henao, odontóloga. Ir al inicio">
+      <img src="/brand/logo.svg" alt="" width="152" height="31" />
     </a>
-
-    <!-- Navegación Desktop -->
-    <nav class="hidden items-center gap-8 lg:flex" aria-label="Secciones principales">
-      {navItems.map((item) => (
-        <a
-          href={item.href}
-          class="group relative text-sm font-medium text-[var(--color-text-muted)] transition-colors duration-300 hover:text-[var(--color-primary)]"
-          data-nav-link
-        >
-          {item.label}
-          <span
-            class="absolute inset-x-0 -bottom-1 h-0.5 origin-left scale-x-0 rounded-full bg-[var(--color-primary)] transition-transform duration-300 group-hover:scale-x-100"
-            aria-hidden="true"
-          ></span>
-        </a>
-      ))}
+    <nav class="cabecera__nav" aria-label="Secciones">
+      {enlaces.map((e) => <a href={e.href}>{e.texto}</a>)}
     </nav>
-
-    <div class="flex items-center gap-3">
-      <a
-        href="https://wa.me/573102608676"
-        target="_blank"
-        rel="noopener noreferrer"
-        class="inline-flex items-center gap-2 rounded-full bg-[var(--color-primary)] px-4 py-2 text-sm font-semibold text-white shadow-[0_10px_24px_-16px_rgba(0,168,157,0.8)] transition-all duration-300 hover:-translate-y-0.5 hover:bg-[var(--color-primary-dark)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white lg:px-5 lg:py-2.5"
-      >
-        <svg
-          class="h-5 w-5"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          stroke-width="1.8"
-          stroke-linecap="round"
-          stroke-linejoin="round"
-          aria-hidden="true"
-        >
-          <path d="M8 2v4" />
-          <path d="M16 2v4" />
-          <rect x="3" y="5" width="18" height="17" rx="4" />
-          <path d="M16 13h-4" />
-          <path d="M12 17h-4" />
-        </svg>
-        <span class="hidden sm:inline">Agenda tu valoración</span>
-        <span class="sm:hidden">Agenda</span>
-      </a>
-
-      <!-- Menú Móvil -->
-      <MobileMenu client:load />
-    </div>
+    <a class="boton boton--chico" href={whatsapp(mensajeGeneral)} target="_blank" rel="noopener">
+      <IconoWhatsApp />
+      Agenda
+    </a>
   </div>
 </header>
 
 <style>
-  #header {
-    background: rgba(255, 255, 255, 0.88);
-    backdrop-filter: blur(14px);
-    box-shadow: 0 8px 30px rgba(22, 43, 43, 0.05);
+  .cabecera {
+    position: fixed;
+    inset: 0.75rem 0 auto;
+    z-index: 50;
+    padding-inline: clamp(0.75rem, 3vw, 2rem);
   }
-
-  #header.is-scrolled {
-    box-shadow: 0 12px 32px rgba(22, 43, 43, 0.08);
-    padding-block: 0.2rem;
+  .cabecera__barra {
+    max-width: 72rem;
+    margin-inline: auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.5rem 0.5rem 0.5rem 1.25rem;
+    border-radius: 999px;
   }
-
-  @media (max-width: 1023px) {
-    #header.is-scrolled {
-      padding-block: 0.25rem;
+  .cabecera__logo img {
+    width: 9.5rem;
+    height: auto;
+  }
+  .cabecera__nav {
+    display: none;
+    gap: 1.75rem;
+    font-size: 0.9rem;
+    font-weight: 500;
+  }
+  .cabecera__nav a {
+    padding-block: 0.5rem;
+    transition: opacity 0.2s;
+  }
+  .cabecera__nav a:hover {
+    opacity: 0.6;
+  }
+  @media (min-width: 60rem) {
+    .cabecera__nav {
+      display: flex;
     }
-  }
-
-  [data-nav-link][data-active='true'] {
-    color: var(--color-primary);
-  }
-
-  [data-nav-link][data-active='true'] span {
-    transform: scaleX(1);
   }
 </style>
-
-<script>
-  const header = document.getElementById('header');
-  const navLinks = header?.querySelectorAll('[data-nav-link]');
-
-  const setActiveLink = (id) => {
-    navLinks?.forEach((link) => {
-      const href = link.getAttribute('href');
-      const isActive = href === `#${id}`;
-      link.setAttribute('data-active', String(isActive));
-      if (isActive) {
-        link.setAttribute('aria-current', 'true');
-      } else {
-        link.removeAttribute('aria-current');
-      }
-    });
-  };
-
-  const toggleHeaderState = () => {
-    if (!header) return;
-    if (window.scrollY > 40) {
-      header.classList.add('is-scrolled');
-    } else {
-      header.classList.remove('is-scrolled');
-    }
-  };
-
-  window.addEventListener('scroll', toggleHeaderState, { passive: true });
-  toggleHeaderState();
-
-  const observer = new IntersectionObserver(
-    (entries) => {
-      const visible = entries
-        .filter((entry) => entry.isIntersecting)
-        .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
-      if (visible[0]?.target?.id) {
-        setActiveLink(visible[0].target.id);
-      }
-    },
-    {
-      rootMargin: '-45% 0px -45% 0px',
-      threshold: [0.1, 0.25, 0.6],
-    }
-  );
-
-  navLinks?.forEach((link) => {
-    const href = link.getAttribute('href');
-    if (!href || !href.startsWith('#')) return;
-    const section = document.querySelector(href);
-    if (section instanceof HTMLElement) {
-      observer.observe(section);
-    }
-  });
-
-  const initialHref = navLinks?.[0]?.getAttribute('href');
-  if (initialHref && initialHref.startsWith('#')) {
-    const firstSection = document.querySelector(initialHref);
-    if (firstSection instanceof HTMLElement) {
-      setActiveLink(firstSection.id);
-    }
-  }
-</script>
-
