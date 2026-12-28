@@ -1,26 +1,29 @@
 @import "tailwindcss";
 
 @theme {
-  --color-marfil: #fff8f4;
-  --color-velo: #fce3d7;
-  --color-cobre: #df8c63;
-  --color-tinta: #2e1a12;
+  --color-fondo: #ffffff;
+  --color-neutro: #f7f6f4;
+  --color-cobre: #b85c35;
+  --color-tinta: #222427;
   --font-sans: "Montserrat", system-ui, -apple-system, "Segoe UI", sans-serif;
   --font-serif: "Cormorant Garamond", Georgia, serif;
 }
 
 :root {
-  --marfil: #fff8f4;
-  --blanco: #fffdfb;
-  --velo: #fce3d7;
-  --linea: #f0c1aa;
-  --cobre: #df8c63;
-  --cobre-texto: #b85730;
-  --cobre-boton: linear-gradient(180deg, #fac9ac 0%, #e2926a 45%, #cd7248 100%);
-  --cobre-metal: linear-gradient(135deg, #e0926b 0%, #fbd9c5 26%, #df8d64 55%, #cb7047 82%, #e9a582 100%);
-  --cobre-fondo: linear-gradient(160deg, #fcdfd0 0%, #eeb093 38%, #df9069 72%, #f0b79b 100%);
-  --tinta: #2e1a12;
-  --texto-suave: #5f4a41;
+  --fondo: #ffffff;
+  --neutro: #f7f6f4;
+  --linea: #e3e1dd;
+  --cobre: #b85c35;
+  --cobre-hondo: #a04e2b;
+  /* Solo para títulos grandes, líneas y números */
+  --cobre-vivo: #c4683f;
+  --tinta: #222427;
+  --texto-suave: #5b5e63;
+  --banda: var(--neutro);
+  --tarjeta: var(--neutro);
+  --tarjeta-texto: var(--tinta);
+  --tarjeta-suave: var(--texto-suave);
+  --tarjeta-linea: var(--linea);
   --serif: "Cormorant Garamond", Georgia, serif;
   --radio: clamp(1.5rem, 3vw, 2.25rem);
 }
@@ -32,7 +35,7 @@ html {
 
 body {
   margin: 0;
-  background: var(--marfil);
+  background: var(--fondo);
   color: var(--tinta);
   font-family: "Montserrat", system-ui, -apple-system, "Segoe UI", sans-serif;
   font-size: 1.0625rem;
@@ -52,7 +55,7 @@ h2,
 
 h1 em,
 h2 em {
-  color: var(--cobre-texto);
+  color: var(--cobre-vivo);
 }
 
 h2 {
@@ -93,11 +96,11 @@ p {
 }
 
 .vidrio {
-  background: rgb(255 251 247 / 0.8);
-  -webkit-backdrop-filter: blur(22px) saturate(1.6);
-  backdrop-filter: blur(22px) saturate(1.6);
-  border: 1px solid rgb(255 255 255 / 0.65);
-  box-shadow: 0 10px 36px -14px rgb(124 63 34 / 0.28), inset 0 1px 0 rgb(255 255 255 / 0.7);
+  background: rgb(255 255 255 / 0.86);
+  -webkit-backdrop-filter: blur(22px);
+  backdrop-filter: blur(22px);
+  border: 1px solid var(--linea);
+  box-shadow: 0 8px 28px -18px rgb(34 36 39 / 0.35);
 }
 
 .boton {
@@ -108,19 +111,18 @@ p {
   min-height: 3.4rem;
   padding: 0.75rem 1.75rem;
   border-radius: 999px;
-  background: var(--cobre-boton);
-  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.55), 0 8px 20px -10px rgb(184 87 48 / 0.55);
-  color: var(--tinta);
+  background: var(--cobre);
+  color: #fff;
   font-weight: 600;
   font-size: 1rem;
   line-height: 1.2;
   white-space: nowrap;
   cursor: pointer;
-  transition: filter 0.2s, transform 0.2s;
+  transition: background 0.2s, transform 0.2s;
 }
 
 .boton:hover {
-  filter: brightness(1.06) saturate(1.05);
+  background: var(--cobre-hondo);
 }
 
 .boton:active {
@@ -136,12 +138,12 @@ p {
 .enlace {
   font-weight: 600;
   text-decoration: underline;
-  text-decoration-color: var(--cobre);
+  text-decoration-color: var(--cobre-vivo);
   text-underline-offset: 0.3em;
 }
 
 :focus-visible {
-  outline: 3px solid var(--cobre-texto);
+  outline: 3px solid var(--cobre);
   outline-offset: 3px;
 }
 
