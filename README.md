@@ -14,7 +14,7 @@ npm run build
 
 - `src/data/site.ts`: teléfono, dirección, horario, valor de la valoración y enlace a reseñas. Lo que está en `null` no se muestra.
 - `src/sections/`: una sección por archivo, en el orden de `src/pages/index.astro`.
-- `src/styles/global.css`: colores y tipografía de la marca (blanco, neutro y cobre sólido en detalles).
+- `src/styles/global.css`: colores y tipografía de la marca (blanco de fondo y la paleta marfil, champaña, duna, ámbar y arenisca).
 - `public/img/`: fotos optimizadas en WebP.
 - `originales/`: fotos y piezas de origen. No se publican con la página.
 

@@ -2,28 +2,34 @@
 
 @theme {
   --color-fondo: #ffffff;
-  --color-neutro: #f7f6f4;
-  --color-cobre: #b85c35;
-  --color-tinta: #222427;
+  --color-marfil: #f7f3e8;
+  --color-champana: #ede2cc;
+  --color-duna: #dcc9a7;
+  --color-ambar: #b99668;
+  --color-arenisca: #8a724c;
+  --color-tinta: #26241f;
   --font-sans: "Montserrat", system-ui, -apple-system, "Segoe UI", sans-serif;
   --font-serif: "Cormorant Garamond", Georgia, serif;
 }
 
 :root {
   --fondo: #ffffff;
-  --neutro: #f7f6f4;
-  --linea: #e3e1dd;
-  --cobre: #b85c35;
-  --cobre-hondo: #a04e2b;
-  /* Solo para títulos grandes, líneas y números */
-  --cobre-vivo: #c4683f;
-  --tinta: #222427;
-  --texto-suave: #5b5e63;
-  --banda: var(--neutro);
-  --tarjeta: var(--neutro);
-  --tarjeta-texto: var(--tinta);
-  --tarjeta-suave: var(--texto-suave);
-  --tarjeta-linea: var(--linea);
+  /* Paleta de la marca */
+  --marfil: #f7f3e8;
+  --champana: #ede2cc;
+  --duna: #dcc9a7;
+  --ambar: #b99668;
+  --arenisca: #8a724c;
+  /* Usos */
+  --linea: var(--duna);
+  --acento: var(--ambar);
+  /* El ámbar un punto más hondo, para que las palabras grandes se lean sobre blanco y marfil */
+  --acento-texto: #a88555;
+  --boton: var(--ambar);
+  --boton-hondo: #ad8a5a;
+  --boton-texto: var(--tinta);
+  --tinta: #26241f;
+  --texto-suave: #5d5850;
   --serif: "Cormorant Garamond", Georgia, serif;
   --radio: clamp(1.5rem, 3vw, 2.25rem);
 }
@@ -55,7 +61,7 @@ h2,
 
 h1 em,
 h2 em {
-  color: var(--cobre-vivo);
+  color: var(--acento-texto);
 }
 
 h2 {
@@ -100,7 +106,7 @@ p {
   -webkit-backdrop-filter: blur(22px);
   backdrop-filter: blur(22px);
   border: 1px solid var(--linea);
-  box-shadow: 0 8px 28px -18px rgb(34 36 39 / 0.35);
+  box-shadow: 0 8px 28px -18px rgb(38 36 31 / 0.35);
 }
 
 .boton {
@@ -111,8 +117,8 @@ p {
   min-height: 3.4rem;
   padding: 0.75rem 1.75rem;
   border-radius: 999px;
-  background: var(--cobre);
-  color: #fff;
+  background: var(--boton);
+  color: var(--boton-texto);
   font-weight: 600;
   font-size: 1rem;
   line-height: 1.2;
@@ -122,7 +128,7 @@ p {
 }
 
 .boton:hover {
-  background: var(--cobre-hondo);
+  background: var(--boton-hondo);
 }
 
 .boton:active {
@@ -138,12 +144,12 @@ p {
 .enlace {
   font-weight: 600;
   text-decoration: underline;
-  text-decoration-color: var(--cobre-vivo);
+  text-decoration-color: var(--acento);
   text-underline-offset: 0.3em;
 }
 
 :focus-visible {
-  outline: 3px solid var(--cobre);
+  outline: 3px solid var(--arenisca);
   outline-offset: 3px;
 }
 
