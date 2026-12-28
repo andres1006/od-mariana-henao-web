@@ -82,17 +82,13 @@ const franjas = ['en la mañana', 'en la tarde', 'a cualquier hora'];
 
 <style>
   .agendar {
-    background: var(--cobre-metal);
-    color: var(--blanco);
+    background: var(--cobre-fondo);
   }
   .agendar .entrada {
-    color: var(--velo-claro);
+    color: var(--tinta);
   }
   .agendar :focus-visible {
     outline-color: var(--tinta);
-  }
-  .ubicacion :focus-visible {
-    outline-color: var(--blanco);
   }
   .armador {
     display: grid;
@@ -102,7 +98,6 @@ const franjas = ['en la mañana', 'en la tarde', 'a cualquier hora'];
     padding: clamp(1.5rem, 4vw, 3rem);
     border-radius: var(--radio);
     background: var(--blanco);
-    color: var(--tinta);
   }
   .armador__campos {
     display: grid;
@@ -154,11 +149,11 @@ const franjas = ['en la mañana', 'en la tarde', 'a cualquier hora'];
   }
   .opciones input:checked + span {
     background: var(--cobre);
-    border-color: var(--cobre);
-    color: var(--blanco);
+    border-color: var(--cobre-texto);
+    color: var(--tinta);
   }
   .opciones input:focus-visible + span {
-    outline: 3px solid var(--cobre-claro);
+    outline: 3px solid var(--cobre-texto);
     outline-offset: 3px;
   }
   .nombre {
@@ -169,7 +164,7 @@ const franjas = ['en la mañana', 'en la tarde', 'a cualquier hora'];
     max-width: 24rem;
     min-height: 3.25rem;
     padding: 0.6rem 1.1rem;
-    border: 1px solid var(--cobre);
+    border: 1px solid var(--cobre-texto);
     border-radius: 1rem;
     background: #fff;
     font-size: 1rem;
@@ -185,7 +180,7 @@ const franjas = ['en la mañana', 'en la tarde', 'a cualquier hora'];
     margin-bottom: 1.75rem;
     padding: 1rem 1.25rem;
     border-radius: 1.25rem 1.25rem 0.3rem 1.25rem;
-    background: var(--linea);
+    background: var(--velo);
     overflow-wrap: anywhere;
   }
   .armador__mensaje .boton {
@@ -202,6 +197,9 @@ const franjas = ['en la mañana', 'en la tarde', 'a cualquier hora'];
     gap: 2rem;
     margin-top: clamp(3rem, 6vw, 5rem);
     align-items: center;
+  }
+  .ubicacion .enlace {
+    text-decoration-color: currentColor;
   }
   .ubicacion h3 {
     font-size: clamp(2rem, 4vw, 2.75rem);

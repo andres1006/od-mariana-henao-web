@@ -90,7 +90,8 @@ const servicios = [
     padding: clamp(1.75rem, 4vw, 3rem);
     border-radius: var(--radio);
     background: var(--cobre-metal);
-    color: var(--blanco);
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.5);
+    color: var(--tinta);
   }
   .destacado h3 {
     font-size: clamp(2.1rem, 4vw, 3.1rem);
@@ -99,14 +100,14 @@ const servicios = [
   .destacado__bajada {
     margin-top: 1.25rem;
     max-width: 30rem;
-    color: var(--velo-claro);
+    color: var(--tinta);
   }
   dl {
     margin-block: 2rem;
   }
   dl div {
     padding-block: 1.1rem;
-    border-top: 1px solid rgb(255 250 245 / 0.28);
+    border-top: 1px solid rgb(46 26 18 / 0.22);
   }
   dt {
     font-weight: 600;
@@ -114,13 +115,14 @@ const servicios = [
   dd {
     margin: 0.2rem 0 0;
     font-size: 0.97rem;
-    color: var(--velo-claro);
+    color: var(--tinta);
   }
   .boton--claro {
     margin-top: auto;
     align-self: flex-start;
     background: var(--blanco);
-    color: var(--cobre-hondo);
+    box-shadow: none;
+    color: var(--tinta);
   }
   .boton--claro:hover {
     background: #fff;
@@ -150,7 +152,7 @@ const servicios = [
     font-size: 0.95rem;
     font-weight: 600;
     text-decoration: underline;
-    text-decoration-color: var(--cobre-claro);
+    text-decoration-color: var(--cobre-texto);
     text-underline-offset: 0.3em;
   }
   @media (min-width: 60rem) {

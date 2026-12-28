@@ -1,28 +1,26 @@
 @import "tailwindcss";
 
 @theme {
-  --color-marfil: #fbf4ec;
-  --color-velo: #f3dfcf;
-  --color-cobre-claro: #c98a5e;
-  --color-cobre: #9c5530;
-  --color-cobre-hondo: #7c3f22;
-  --color-tinta: #42291b;
+  --color-marfil: #fff8f4;
+  --color-velo: #fce3d7;
+  --color-cobre: #df8c63;
+  --color-tinta: #2e1a12;
   --font-sans: "Montserrat", system-ui, -apple-system, "Segoe UI", sans-serif;
   --font-serif: "Cormorant Garamond", Georgia, serif;
 }
 
 :root {
-  --marfil: #fbf4ec;
-  --blanco: #fffbf7;
-  --velo: #f3dfcf;
-  --velo-claro: #fbeadd;
-  --linea: #e3c3ab;
-  --cobre-claro: #c98a5e;
-  --cobre: #9c5530;
-  --cobre-hondo: #7c3f22;
-  --cobre-metal: linear-gradient(135deg, #7c3f22 0%, #975230 48%, #8a4828 100%);
-  --tinta: #42291b;
-  --texto-suave: #6d4d3a;
+  --marfil: #fff8f4;
+  --blanco: #fffdfb;
+  --velo: #fce3d7;
+  --linea: #f0c1aa;
+  --cobre: #df8c63;
+  --cobre-texto: #b85730;
+  --cobre-boton: linear-gradient(180deg, #fac9ac 0%, #e2926a 45%, #cd7248 100%);
+  --cobre-metal: linear-gradient(135deg, #e0926b 0%, #fbd9c5 26%, #df8d64 55%, #cb7047 82%, #e9a582 100%);
+  --cobre-fondo: linear-gradient(160deg, #fcdfd0 0%, #eeb093 38%, #df9069 72%, #f0b79b 100%);
+  --tinta: #2e1a12;
+  --texto-suave: #5f4a41;
   --serif: "Cormorant Garamond", Georgia, serif;
   --radio: clamp(1.5rem, 3vw, 2.25rem);
 }
@@ -54,7 +52,7 @@ h2,
 
 h1 em,
 h2 em {
-  color: var(--cobre);
+  color: var(--cobre-texto);
 }
 
 h2 {
@@ -110,18 +108,19 @@ p {
   min-height: 3.4rem;
   padding: 0.75rem 1.75rem;
   border-radius: 999px;
-  background: var(--cobre);
-  color: var(--blanco);
+  background: var(--cobre-boton);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.55), 0 8px 20px -10px rgb(184 87 48 / 0.55);
+  color: var(--tinta);
   font-weight: 600;
   font-size: 1rem;
   line-height: 1.2;
   white-space: nowrap;
   cursor: pointer;
-  transition: background 0.2s, transform 0.2s;
+  transition: filter 0.2s, transform 0.2s;
 }
 
 .boton:hover {
-  background: var(--cobre-hondo);
+  filter: brightness(1.06) saturate(1.05);
 }
 
 .boton:active {
@@ -137,12 +136,12 @@ p {
 .enlace {
   font-weight: 600;
   text-decoration: underline;
-  text-decoration-color: var(--cobre-claro);
+  text-decoration-color: var(--cobre);
   text-underline-offset: 0.3em;
 }
 
 :focus-visible {
-  outline: 3px solid var(--cobre-claro);
+  outline: 3px solid var(--cobre-texto);
   outline-offset: 3px;
 }
 
