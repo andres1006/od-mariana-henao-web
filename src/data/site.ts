@@ -4,7 +4,8 @@
  */
 export const site = {
   nombre: 'Mariana Henao',
-  url: 'https://odmarianahenao.com',
+  /** Dirección pública actual. Al recuperar odmarianahenao.com, cámbiala aquí y en astro.config.mjs. */
+  url: 'https://od-mariana-henao-web.vercel.app',
   telefono: '573102608676',
   telefonoVisible: '310 260 86 76',
   instagram: 'https://www.instagram.com/od.mariana.henao',
